@@ -1,3 +1,4 @@
-spiceypy 
+spiceypy
 matplotlib
 numpy
+plotly
