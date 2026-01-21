@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SPICE Trajectory Explorer for Space Weather</title>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/ui-lightness/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f0f0f0; }
+        .header { background: #2c3e50; color: white; padding: 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 28px; }
+        .header p { margin: 5px 0 0 0; opacity: 0.9; }
+
+        .tab-container { background: white; }
+        .tab-buttons { display: flex; background: #34495e; }
+        .tab-button {
+            flex: 1; padding: 15px 20px; color: white; background: #34495e;
+            border: none; cursor: pointer; font-size: 16px; font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .tab-button:hover { background: #4a6741; }
+        .tab-button.active { background: #27ae60; }
+
+        .tab-content { display: none; padding: 20px; }
+        .tab-content.active { display: block; }
+
+        .slider-container {
+            margin: 20px 0;
+            padding: 20px;
+            background: #ecf0f1;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .range-slider-container {
+            margin: 20px 0;
+            padding: 10px 0;
+        }
+
+        .range-slider {
+            width: 100%;
+            height: 20px;
+            position: relative;
+            background: #ddd;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .range-slider .ui-slider-range {
+            background: #27ae60;
+            border-radius: 10px;
+            height: 100%;
+        }
+
+        .range-slider .ui-slider-handle {
+            width: 24px;
+            height: 24px;
+            background: #27ae60;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            top: -2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .range-slider .ui-slider-handle:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.3);
+        }
+
+        .date-display-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .date-display {
+            font-family: 'Courier New', monospace;
+            background: white; padding: 8px 12px; border-radius: 4px;
+            border: 1px solid #bdc3c7; color: #2c3e50;
+        }
+
+        #info, #l1-info, #3d-info {
+            font-weight: bold; color: #27ae60; margin-top: 15px;
+            padding: 10px; background: white; border-radius: 4px;
+            border: 1px solid #27ae60;
+        }
+
+        .usefulness-guide {
+            background: linear-gradient(135deg, #e74c3c, #3498db);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .l1-description {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .l1-description h3 { margin: 0 0 10px 0; }
+        .l1-description p { margin: 5px 0; opacity: 0.9; }
+
+        .l1-info-box {
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .3d-description {
+            background: linear-gradient(135deg, #e74c3c, #f39c12);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .3d-description h3 { margin: 0 0 10px 0; }
+        .3d-description p { margin: 5px 0; opacity: 0.9; }
+
+        .distance-plot-info {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Content will be dynamically inserted here -->
+    {{CONTENT}}
+
+    <script>
+        <!-- JavaScript will be dynamically inserted here -->
+        {{JAVASCRIPT}}
+    </script>
+</body>
+</html>
